@@ -1,10 +1,11 @@
 #!/bin/bash
 
-# variável não declarada
-echo "A variável não declarada: $nao_declarada" # não gera erro, mas imprime uma string vazia
+# Variável não declarada: sem "set -u", o Bash expande para string vazia.
+# A forma ${variavel:-padrao} deixa isso explícito e evita erro com set -u.
+echo "A variável não declarada: '${nao_declarada:-}'"
 
-# variável não definida
+# Variável definida e depois removida com unset.
 idade=20
-echo "idade: $idade" # imprime o valor da variável idade
-unset idade # removendo o valor da variável idade
-echo "A variável idade foi removida: $idade" # imprime uma string vazia
+echo "idade: $idade"
+unset idade
+echo "A variável idade foi removida: '${idade:-}'"

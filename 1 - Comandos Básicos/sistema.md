@@ -86,27 +86,30 @@ A principal ferramenta para controlar o `systemd`, o gerenciador de sistema e se
 # Verifica o status de um serviço (ex: servidor web Nginx)
 systemctl status nginx
 
-# Inicia um serviço
-systemctl start nginx
+# Inicia um serviço (alterações pedem privilégio administrativo)
+sudo systemctl start nginx
 
 # Para um serviço
-systemctl stop nginx
+sudo systemctl stop nginx
 
 # Reinicia um serviço
-systemctl restart nginx
+sudo systemctl restart nginx
 
 # Habilita o serviço para iniciar junto com o sistema
-systemctl enable nginx
+sudo systemctl enable nginx
 ```
 
 ### netstat -tulnp
-Listagem de portas e serviços do sistema
+Listagem de portas em escuta e dos processos responsáveis. O `netstat` é
+considerado legado; em sistemas atuais, prefira o `ss -tulnp`, com a mesma
+leitura das opções.
 
 Exemplo:
 ```bash
-netstat -tuln
+sudo netstat -tulnp
 ```
 - t : mostra conexões TCP
 - u : mostra conexões UDP
 - l : mostra portas em escuta (aguardando conexão)
-- n : Mostra endereços e portas em formato numérico (ex: mostra 0.0.0.0:22)
+- n : mostra endereços e portas em formato numérico (ex: mostra 0.0.0.0:22)
+- p : mostra o processo dono da porta (para processos de outros usuários, pede `sudo`)

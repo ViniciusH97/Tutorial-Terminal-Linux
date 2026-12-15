@@ -70,3 +70,41 @@ Output:
 ```bash
 A palavra "casa" NÃO é um palíndromo!
 ```
+### Exercício 3
+
+**Contador de Arquivos e Diretórios**
+
+Escreva um script que conte quantos arquivos e diretórios existem dentro de um
+diretório informado pelo usuário, sem contar a própria pasta informada.
+
+Requisitos:
+- O usuário deve informar um diretório válido (como argumento ou pelo prompt).
+- O script deve exibir a quantidade de arquivos e diretórios separadamente.
+- Nomes com quebra de linha não devem distorcer a contagem.
+
+**Exemplo de entrada e saída:**
+
+```bash
+./3_Contador_de_arquivos.sh /home/user/Documents
+Arquivos: 12
+Diretórios: 5
+```
+
+### Exercício 4
+
+**Gerador de Senhas Aleatórias**
+
+Crie um script Bash que gere uma senha aleatória de um tamanho especificado
+pelo usuário, usando a fonte de aleatoriedade do sistema (`/dev/urandom`).
+
+Requisitos:
+- O usuário deve informar o comprimento da senha (entre 8 e 128).
+- A senha deve conter letras maiúsculas, minúsculas, números e símbolos.
+- O script deve garantir que o usuário insira um número válido.
+
+**Exemplo de entrada e saída:**
+
+```bash
+./4_gerador_de_senha.sh 12
+Senha gerada: kF8#bP2m!XaQ
+```

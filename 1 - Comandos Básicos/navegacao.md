@@ -52,14 +52,14 @@ Com esses comandos, você poderá realizar buscas de arquivos, diretórios e pad
 | Comando | Descrição | Exemplo 1 | Exemplo 2 |
 | ------- | -------- | --------- | --------- |
 | grep    | Faz uma busca de um padrão específico em arquivos | grep "date" [caminho do arquivo] | grep "usuário" *.txt |
-| egrep   | Busca padrões em arquivos usando expressões regulares, este comando equivale ao egrep -E, já que o mesmo está obsoleto. | egrep "palavra" log.txt | egrep "palavra" [caminho1] [caminho2] |
+| grep -E | Busca padrões usando expressões regulares estendidas (substitui o antigo `egrep`, hoje obsoleto) | grep -E "erro|falha" log.txt | grep -E "palavra" [caminho1] [caminho2] |
 | awk '{print $[coluna]}' | Exibe a uma coluna específica de um arquivo | awk '{print $2}' log.txt | awk '/error/ {print $0}' log.txt |
 
 ## Comando de busca em diretórios
 
 | Comando | Descrição | Exemplo 1 | Exemplo 2 |
 | ------- | --------- | --------- | --------- |
-| find    | Encontrar um arquivo em um diretório específico | find [caminho] --name "*.txt" | find [caminho] -type d -name "lib" |
+| find    | Encontrar um arquivo em um diretório específico | find [caminho] -name "*.txt" | find [caminho] -type d -name "lib" |
 | locate  | Buscar arquivos e diretórios | locate "dados.csv" | locate log (retorna todos os arquivos e diretórios com log no nome)
 | history | Exibe o histórico de comandos | history | - |
 | clear   | Limpa o terminal | clear | - |

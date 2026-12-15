@@ -1,8 +1,17 @@
 #!/bin/bash
 
-# Tornando variáveis não modificáveis
+# Tornando variáveis não modificáveis com readonly.
+# Depois de declarada, qualquer tentativa de atribuir outro valor gera erro.
 
-readonly nome="Lucas" # a variável nome não pode ser modificada
-echo "nome: $nome!" 
-read nome                # tentando modificar a variável nome
-echo "Olá, $nome!"       # não será possível modificar a variável nome
+readonly nome="Lucas"
+echo "nome: $nome"
+
+# A tentativa roda em um subshell (parênteses) para mostrar o erro sem
+# encerrar o script principal.
+if ( nome="Outro" ) 2>/dev/null; then
+    echo "A variável foi modificada (não era para acontecer)."
+else
+    echo "Não foi possível modificar a variável readonly."
+fi
+
+echo "Olá, $nome!"
