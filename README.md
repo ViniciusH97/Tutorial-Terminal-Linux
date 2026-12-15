@@ -1,8 +1,6 @@
 
 # Tutorial do Terminal Linux
 
-[![CI](https://github.com/ViniciusH97/Tutorial-Terminal-Linux/actions/workflows/ci.yml/badge.svg)](https://github.com/ViniciusH97/Tutorial-Terminal-Linux/actions/workflows/ci.yml)
-
 **Objetivo do projeto**
 
 Este repositório é voltado para o aprendizado prático de comandos no terminal Linux, com foco em infraestrutura e segurança da informação. Ideal para quem está começando a manipular o terminal e que deseja ganhar autonomia na linha de comando em ambientes Linux.
@@ -59,8 +57,8 @@ Se você quer aprender comandos Linux e se aprofundar com mais explicações cur
 
 ## Testes
 
-Os scripts são verificados com ShellCheck e testes automatizados dos
-exercícios a cada push e pull request. Para rodar localmente:
+Os exercícios têm testes automatizados e os scripts passam por ShellCheck.
+Para rodar localmente:
 
 ```bash
 bash tests/run_tests.sh
