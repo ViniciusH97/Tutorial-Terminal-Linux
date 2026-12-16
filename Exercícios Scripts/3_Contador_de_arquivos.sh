@@ -1,14 +1,24 @@
 #!/bin/bash
+# Conta arquivos e diretórios dentro de um diretório, sem contar a própria
+# pasta informada. Aceita o caminho como argumento ou pergunta ao usuário.
+# Uso: ./3_Contador_de_arquivos.sh [diretório]
 
-read -p "Digite o caminho do diretório: " path # leitura do caminho do diretório
-
-
-if [ -d "$path" ]; then # condicional que verifica se o caminho informado é um diretório
-    arquivos=$(find "$path" -type f | wc -l) # conta quantos arquivos existem no diretório
-    diretorios=$(find "$path" -type d | wc -l) # conta quantos diretórios existem no diretório
-    
-    echo "Arquivos: $arquivos" # mostra a quantidade de arquivos
-    echo "Diretórios: $diretorios" # mostra a quantidade de diretórios
-else 
-    echo "Erro: O caminho informado não é um diretório válido." # se não for um diretório mostra uma mensagem de erro
+caminho="${1:-}"
+if [ -z "$caminho" ]; then
+    read -r -p "Digite o caminho do diretório: " caminho
 fi
+
+if [ ! -d "$caminho" ]; then
+    echo "Erro: O caminho informado não é um diretório válido." >&2
+    exit 1
+fi
+
+# -mindepth 1 exclui a pasta raiz da contagem. Contar com -printf '.' evita
+# erro com nomes de arquivo que contêm quebra de linha (wc -l contaria errado).
+arquivos=$(find "$caminho" -mindepth 1 -type f -printf '.' | wc -c)
+diretorios=$(find "$caminho" -mindepth 1 -type d -printf '.' | wc -c)
+arquivos=${arquivos//[[:space:]]/}
+diretorios=${diretorios//[[:space:]]/}
+
+echo "Arquivos: $arquivos"
+echo "Diretórios: $diretorios"

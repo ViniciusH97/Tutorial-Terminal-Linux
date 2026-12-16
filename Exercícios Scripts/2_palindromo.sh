@@ -1,18 +1,23 @@
 #!/bin/bash
+# Verificador de palíndromos: ignora espaços e diferença de maiúsculas.
 
-read -p "Digite uma palavra: " palavra # Lê a palavra do usuário
+read -r -p "Digite uma palavra: " palavra
 
-palavra=$(echo "$palavra" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]') # Remove espaços e transforma em minúsculas
+# Remove espaços e converte para minúsculas.
+palavra=$(printf '%s' "$palavra" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
 
-invertida=$(echo "$palavra" | rev) # inverte a palavra
+if [ -z "$palavra" ]; then
+    echo "Erro: digite uma palavra ou frase." >&2
+    exit 1
+fi
 
-if [ "$palavra" == "$invertida" ]; then # condição que verifica se a palavra é igual a sua versão invertida
+invertida=$(printf '%s' "$palavra" | rev)
+
+if [ "$palavra" = "$invertida" ]; then
     echo "A palavra \"$palavra\" é um palíndromo!"
 else
     echo "A palavra \"$palavra\" NÃO é um palíndromo!"
 fi
 
-# tr - transforma os caracteres de uma string, o primeiro parâmetro é o que queremos remover e o segundo é o que queremos colocar no lugar
-# -d remove os caracteres que estão no primeiro parâmetro, e o segundo parâmetro é o que queremos colocar no lugar
-# [:space:] remove os espaços e [:upper:] transforma em minúsculas
-# rev inverte a string, ou seja, transforma a palavra em sua versão invertida
+# tr  - transforma caracteres; com -d, remove os caracteres indicados.
+# rev - inverte a ordem dos caracteres da string.

@@ -124,7 +124,7 @@ name_2=John wake # Erro pois o interpretador tentará executar o "wake" como com
 
 Exemplo Correto
 ```bash
-name2="John wake"
+name_2="John wake"
 echo "$name_2"
 ```
 
@@ -238,7 +238,7 @@ Exemplo `while`
 
 ```bash
 cont=1
-while ( $cont -eq 10 ); do
+while [ "$cont" -le 10 ]; do
     echo "$cont"
     ((cont++))
 done
@@ -248,7 +248,7 @@ Exemplo `until`:
 
 ```bash
 cont=1
-until [ $cont -gt 10 ]; do
+until [ "$cont" -gt 10 ]; do
     echo "$cont"
     ((cont++))
 done
@@ -262,7 +262,7 @@ Por exemplo:
 
 ```bash
 #!/bin/bash
-read -p "Digite seu nome: " nome
+read -r -p "Digite seu nome: " nome
 echo "Olá, $nome!"
 ```
 
@@ -361,14 +361,17 @@ Utilizando o argumento, na função menor de idade
 ```bash
 #!/bin/bash
 verificar_idade(){
-    if [ "$1" -ge 18 ]; then
-        echo "Você é maior de idade."
-    elif [ "$1" -lt 18 ]; then
-        echo "Você é menor de idade."
-    else
+    if ! [[ "$1" =~ ^[0-9]+$ ]]; then
         echo "Entrada inválida."
+    elif [ "$1" -ge 18 ]; then
+        echo "Você é maior de idade."
+    else
+        echo "Você é menor de idade."
     fi
 }
+
+# A função só executa quando é chamada; "$1" aqui é o argumento do script.
+verificar_idade "$1"
 ```
 
 Executando o script:
@@ -417,7 +420,7 @@ unset array[2] # remove o terceiro elemento
 Iterando sobre um array
 ```bash
 for i in "${array[@]}"; do
-    echo "$valor"
+    echo "$i"
 done
 ```
 

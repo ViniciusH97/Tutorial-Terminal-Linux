@@ -20,14 +20,14 @@ done
 # While em bash
 
 cont=1
-while [ $cont -le 10 ]; do
+while [ "$cont" -le 10 ]; do
     echo "$cont"
     ((cont++))
 done
 
 # Until em bash
 cont=1
-until [ $cont -gt 10 ]; do
+until [ "$cont" -gt 10 ]; do
     echo "$cont"
     ((cont++))
 done

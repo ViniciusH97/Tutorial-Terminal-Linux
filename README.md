@@ -1,4 +1,6 @@
 
+# Tutorial do Terminal Linux
+
 **Objetivo do projeto**
 
 Este repositório é voltado para o aprendizado prático de comandos no terminal Linux, com foco em infraestrutura e segurança da informação. Ideal para quem está começando a manipular o terminal e que deseja ganhar autonomia na linha de comando em ambientes Linux.
@@ -21,6 +23,7 @@ Navegue pela documentação clicando nos tópicos do índice abaixo:
 - [Comandos Básicos](https://github.com/ViniciusH97/Tutorial-Terminal-Linux/blob/main/1%20-%20Comandos%20B%C3%A1sicos/README.md)
 - [Fundamentos de Script](https://github.com/ViniciusH97/Tutorial-Terminal-Linux/tree/main/2%20-%20Fundamentos%20Script)
 - [Ferramentas e comandos de Segurança e Infraestrutura](https://github.com/ViniciusH97/Tutorial-Terminal-Linux/blob/main/3%20-%20Comandos%20de%20Seguran%C3%A7a%20e%20Infraestrutura/README.md)
+- [Exercícios de Script](https://github.com/ViniciusH97/Tutorial-Terminal-Linux/tree/main/Exerc%C3%ADcios%20Scripts)
 #  Introdução ao Terminal Linux 
 
 ![Linux](https://img.icons8.com/?size=100&id=17842&format=png&color=000000)
@@ -51,6 +54,15 @@ Para mais informações do GNU Bash acesse: [Manual Oficial do GNU Bash](https:/
 
 Se você quer aprender comandos Linux e se aprofundar com mais explicações curtas e diretas, recomendo dar uma olhada nos projetos:
 [tldr-pages](https://tldr.sh/), e [Linux man pages online](https://man7.org/linux/man-pages/). Eles fornecem exemplos práticos de uso dos comandos do terminal de forma objetiva.
+
+## Testes
+
+Os exercícios têm testes automatizados e os scripts passam por ShellCheck.
+Para rodar localmente:
+
+```bash
+bash tests/run_tests.sh
+```
 
 Tutorial Terminal Linux © 2025 by ViniciusH97 is licensed under 
 [CC BY-NC 4.0 ][cc-by-nc].
